@@ -1,0 +1,14 @@
+{
+  "name": "function-health",
+  "owner": {
+    "name": "Larah",
+    "email": "larah@mcnuggies.dev"
+  },
+  "plugins": [
+    {
+      "name": "function-health",
+      "description": "Analyze Function Health biomarker data using functional and longevity medicine ranges, trend analysis, and cross-system pattern recognition. Surfaces risks that conventional lab ranges miss and produces prioritized, evidence-backed recommendations. Includes a research skill for searching, evaluating, and synthesizing health literature from PubMed, Cochrane, and clinical databases.",
+      "source": "."
+    }
+  ]
+}

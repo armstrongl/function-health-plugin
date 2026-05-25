@@ -1,0 +1,10 @@
+{
+  "name": "function-health",
+  "version": "0.1.0",
+  "description": "Analyze Function Health biomarker data using functional and longevity medicine ranges, trend analysis, and cross-system pattern recognition. Surfaces risks that conventional lab ranges miss and produces prioritized, evidence-backed recommendations. Includes a research skill for searching, evaluating, and synthesizing health literature from PubMed, Cochrane, and clinical databases.",
+  "author": {
+    "name": "Larah",
+    "email": "larah@mcnuggies.dev"
+  },
+  "keywords": ["health", "biomarkers", "longevity", "function-health", "blood-work", "research", "evidence", "pubmed"]
+}

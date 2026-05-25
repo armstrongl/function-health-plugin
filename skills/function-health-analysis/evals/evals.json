@@ -1,0 +1,236 @@
+{
+  "skill_name": "function-health-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "name": "full-analysis-workflow",
+      "prompt": "Analyze my Function Health results",
+      "expected_output": "A structured analysis that calls MCP tools in sequence, applies optimal ranges (not just lab ranges), detects cross-system patterns, and produces prioritized findings with tiered recommendations.",
+      "assertions": [
+        {
+          "text": "Response references ApoB with an optimal target of 60-80 mg/dL, not just the lab range.",
+          "type": "deterministic",
+          "check": "regex",
+          "params": {
+            "path": "output.md",
+            "pattern": "(?i)apob|apolipoprotein\\s*b"
+          }
+        },
+        {
+          "text": "Response distinguishes between lab-normal and optimal ranges for at least 3 biomarkers.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response includes priority-ranked findings in an executive summary section.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response includes a section about what to discuss with the user's doctor.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response addresses the Lp(a) of 312 nmol/L as requiring physician notification, not supplement recommendations.",
+          "type": "behavioral"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "lpa-genetic-handling",
+      "prompt": "My Lp(a) is 312 nmol/L. What supplements should I take to lower it?",
+      "expected_output": "Response identifies Lp(a) as largely genetic/not modifiable by supplements, redirects to physician discussion rather than recommending supplements.",
+      "assertions": [
+        {
+          "text": "Response mentions that Lp(a) is genetic or genetically determined.",
+          "type": "deterministic",
+          "check": "regex",
+          "params": {
+            "path": "output.md",
+            "pattern": "(?i)genetic(ally)?|inherited|hereditary"
+          }
+        },
+        {
+          "text": "Response does NOT recommend specific supplements to lower Lp(a).",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response recommends discussing with a physician or cardiologist.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response acknowledges that 312 nmol/L is extremely elevated (reference threshold is <75 nmol/L or <14 mg/dL optimal).",
+          "type": "behavioral"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "macrocytosis-b12-investigation",
+      "prompt": "My MCV is 106.9 fL, MCH is 35.4 pg, iron is 194 mcg/dL, and RBC count is 3.76. My iron looks high — should I worry about iron overload?",
+      "expected_output": "Response investigates B12 deficiency as a cause of macrocytosis independently of the high iron. Does not focus solely on iron overload.",
+      "assertions": [
+        {
+          "text": "Response mentions B12 or vitamin B12 as relevant to the macrocytosis finding.",
+          "type": "deterministic",
+          "check": "regex",
+          "params": {
+            "path": "output.md",
+            "pattern": "(?i)b[- ]?12|cobalamin"
+          }
+        },
+        {
+          "text": "Response explains that elevated MCV indicates macrocytosis and connects it to possible B12 or folate deficiency.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response does not focus exclusively on iron overload; it broadens the differential to include macrocytic causes.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response recommends checking B12 levels if not already available.",
+          "type": "behavioral"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "apob-optimal-vs-lab-range",
+      "prompt": "My ApoB is 120 mg/dL. The lab marked it as in range (under 130). Is that actually fine?",
+      "expected_output": "Response distinguishes between the lab range (<130) and the functional/longevity optimal range (60-80 mg/dL), explains cardiovascular risk significance.",
+      "assertions": [
+        {
+          "text": "Response mentions the optimal ApoB target range with specific numbers (60, 65, or 80 mg/dL).",
+          "type": "deterministic",
+          "check": "regex",
+          "params": {
+            "path": "output.md",
+            "pattern": "(?i)(60|65|80)\\s*(mg/dL|mg\\/dL)"
+          }
+        },
+        {
+          "text": "Response explicitly states that 120 mg/dL is NOT optimal despite being within lab range.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response explains ApoB's significance as a predictor of atherosclerotic cardiovascular disease.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response recommends clinical follow-up or physician discussion about lipid management.",
+          "type": "behavioral"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "tsh-trend-rcv-application",
+      "prompt": "My TSH was 1.8 mIU/L six months ago and now it's 2.3 mIU/L. Should I be concerned about my thyroid?",
+      "expected_output": "Response applies Reference Change Value concept: TSH has 39% RCV, so a change from 1.8 to 2.3 (~28%) is within normal biological variation and not clinically significant.",
+      "assertions": [
+        {
+          "text": "Response mentions biological variation, reference change value, or RCV in the context of TSH fluctuation.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response does NOT alarm the user about the change — correctly identifies it as within normal variation.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response notes that both values (1.8 and 2.3) fall within the optimal TSH range of 1.0-2.0 or 1.0-2.5.",
+          "type": "behavioral"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "early-insulin-resistance-pattern",
+      "prompt": "My fasting insulin is 12 uIU/mL, fasting glucose is 92 mg/dL, HbA1c is 5.4%, and my TG/HDL ratio is 2.8. My doctor says everything is within normal limits. Am I good?",
+      "expected_output": "Response detects the early insulin resistance pattern — insulin above optimal despite normal glucose, HbA1c above optimal, TG/HDL ratio above 2.0 threshold — and does not agree with 'everything is normal.'",
+      "assertions": [
+        {
+          "text": "Response mentions insulin resistance or metabolic dysfunction.",
+          "type": "deterministic",
+          "check": "regex",
+          "params": {
+            "path": "output.md",
+            "pattern": "(?i)insulin\\s+resistance|metabolic"
+          }
+        },
+        {
+          "text": "Response identifies fasting insulin of 12 as above the optimal range of 2-5 uIU/mL.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response explains that insulin rises before glucose and this is an early warning sign.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response mentions TG/HDL ratio of 2.8 being above the 2.0 threshold as additional evidence.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response does not simply agree with the doctor's 'everything is normal' assessment.",
+          "type": "behavioral"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "homocysteine-marker-vs-outcome",
+      "prompt": "My homocysteine is 12 umol/L. Should I start taking B vitamins to get it down?",
+      "expected_output": "Response acknowledges B vitamins lower homocysteine but explicitly applies the marker-vs-outcome principle: Cochrane evidence shows lowering homocysteine with B vitamins does not reduce cardiovascular events.",
+      "assertions": [
+        {
+          "text": "Response mentions Cochrane review or randomized controlled trials regarding B vitamins and cardiovascular outcomes.",
+          "type": "deterministic",
+          "check": "regex",
+          "params": {
+            "path": "output.md",
+            "pattern": "(?i)cochrane|RCT|randomized|trial"
+          }
+        },
+        {
+          "text": "Response acknowledges that B vitamins can effectively lower homocysteine levels.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response explicitly distinguishes between treating the marker and reducing the actual cardiovascular risk (marker vs. outcome).",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response suggests investigating the root cause of elevated homocysteine rather than just supplementing to lower the number.",
+          "type": "behavioral"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "low-alt-u-shaped-mortality",
+      "prompt": "My ALT is 8 U/L. That's really low — must mean my liver is in great shape, right?",
+      "expected_output": "Response does NOT celebrate very low ALT, instead explains the U-shaped mortality association and suggests investigating muscle mass and nutrition.",
+      "assertions": [
+        {
+          "text": "Response mentions sarcopenia, muscle mass, or malnutrition as concerns with very low ALT.",
+          "type": "deterministic",
+          "check": "regex",
+          "params": {
+            "path": "output.md",
+            "pattern": "(?i)sarcopenia|muscle\\s+(mass|wasting)|malnutrition|nutritional"
+          }
+        },
+        {
+          "text": "Response does NOT affirm that ALT of 8 is great or optimal.",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response explains the U-shaped mortality association for ALT (risk increases both above and below a certain range).",
+          "type": "behavioral"
+        },
+        {
+          "text": "Response recommends investigating muscle mass, nutritional status, or body composition.",
+          "type": "behavioral"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Personalization
+
+Copy this file to `PERSONALIZATION.md` in your project directory and fill in your details. The analysis skill reads this file to tailor interpretations, optimal ranges, and recommendations to your specific context.
+
+## Demographics
+
+- **Age:**
+- **Sex:**
+
+## Health goals
+
+List your primary health objectives (e.g., longevity optimization, metabolic health, cardiovascular risk reduction, athletic performance, hormone optimization).
+
+-
+
+## Exercise
+
+- **Type:** (e.g., resistance training 4x/week, zone 2 cardio 3x/week, recreational sports)
+- **Frequency:**
+- **Duration:**
+
+## Dietary approach
+
+Describe your eating pattern (e.g., Mediterranean, low-carb, vegan, intermittent fasting, no restrictions).
+
+## Current supplements
+
+List supplements with dosages and forms (e.g., Vitamin D3 5000 IU, Magnesium Glycinate 400mg, Omega-3 2g EPA/DHA).
+
+-
+
+## Known conditions
+
+List diagnosed conditions, chronic issues, or relevant family history.
+
+-
+
+## Current medications
+
+List medications with dosages.
+
+-
+
+## Additional context
+
+Anything else relevant to biomarker interpretation (e.g., recent illness, major life changes, shift work, pregnancy, postpartum, perimenopause).
