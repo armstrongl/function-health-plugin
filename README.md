@@ -29,11 +29,15 @@ The research skill works independently and does not require a Function Health ac
 
 ## Installation
 
+From a marketplace:
+
 ```bash
-claude plugin install function-health
+claude plugin install function-health@<marketplace-name>
 ```
 
-For local development:
+Replace `<marketplace-name>` with the marketplace where the plugin is published. You can also use the interactive `/plugin install` command from within a Claude Code session.
+
+For local development (session-scoped only):
 
 ```bash
 claude --plugin-dir /path/to/function-health-plugin
